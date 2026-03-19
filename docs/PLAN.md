@@ -91,6 +91,29 @@ The following test subset is the minimum contract gate:
 - `tests_v2/test_browser_api_p0.py`
 - `tests_v2/test_ssh_remote_cli_relay.py`
 
+### Contract Gate Execution Set (Fixed)
+
+Execution policy:
+1. Contract gate tests are executed in CI/VM, not on local developer machines.
+2. Gate status is pass/fail against the exact file set listed above.
+3. Any gate-file change requires PLAN update in the same change set.
+
+Current fixed gate list:
+1. `tests_v2/test_cli_identify_ref_resolution.py`
+2. `tests_v2/test_cli_id_format_defaults.py`
+3. `tests_v2/test_workspace_create_background_starts_terminal.py`
+4. `tests_v2/test_notifications.py`
+5. `tests_v2/test_browser_api_p0.py`
+6. `tests_v2/test_ssh_remote_cli_relay.py`
+
+Execution reference (CI example):
+1. `pytest tests_v2/test_cli_identify_ref_resolution.py -v`
+2. `pytest tests_v2/test_cli_id_format_defaults.py -v`
+3. `pytest tests_v2/test_workspace_create_background_starts_terminal.py -v`
+4. `pytest tests_v2/test_notifications.py -v`
+5. `pytest tests_v2/test_browser_api_p0.py -v`
+6. `pytest tests_v2/test_ssh_remote_cli_relay.py -v`
+
 ### Contract Change Policy
 
 1. Any change that affects API fields, command behavior, or error text must update this section.
@@ -112,7 +135,7 @@ The following test subset is the minimum contract gate:
 | ID | Area | Task | Deliverable | Validation | Status |
 |---|---|---|---|---|---|
 | T01 | Contract | Freeze compatibility contract for v1/v2 commands and error model | `docs/PLAN.md` API contract section | Contract section documented + reviewed | [x] |
-| T02 | Core | Build headless core daemon skeleton (`system.*`, `workspace.*`, `pane.*`, `surface.*`) | Runnable service with RPC endpoints | Smoke tests pass | [ ] |
+| T02 | Core | Build headless core daemon skeleton (`system.*`, `workspace.*`, `pane.*`, `surface.*`) | Runnable service with RPC endpoints | Build-check + RPC smoke pass | [x] |
 | T03 | PTY | Add PTY lifecycle + resize semantics (`smallest screen wins`) | PTY manager module | Resize tests pass | [ ] |
 | T04 | Notifications | Implement notification store and CLI hooks parity | `notify/list/clear` parity | Notification tests pass | [ ] |
 | T05 | Browser P0 | Implement browser P0 API via sidecar (`open/navigate/click/fill/eval/snapshot/wait`) | Browser adapter module | Browser P0 tests pass | [ ] |

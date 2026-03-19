@@ -8,7 +8,7 @@ Scope: Headless compatibility implementation plan for Ubuntu 24.04.
 | ID | Area | Task | Deliverable | Validation | Status |
 |---|---|---|---|---|---|
 | T01 | Contract | Freeze compatibility contract for v1/v2 commands and error model | `docs/PLAN.md` API contract section | Contract section documented + reviewed | [x] |
-| T02 | Core | Build headless core daemon skeleton (`system.*`, `workspace.*`, `pane.*`, `surface.*`) | Runnable service with RPC endpoints | Smoke tests pass | [ ] |
+| T02 | Core | Build headless core daemon skeleton (`system.*`, `workspace.*`, `pane.*`, `surface.*`) | Runnable service with RPC endpoints | Build-check + RPC smoke pass | [x] |
 | T03 | PTY | Add PTY lifecycle + resize semantics (`smallest screen wins`) | PTY manager module | Resize tests pass | [ ] |
 | T04 | Notifications | Implement notification store and CLI hooks parity | `notify/list/clear` parity | Notification tests pass | [ ] |
 | T05 | Browser P0 | Implement browser P0 API via sidecar (`open/navigate/click/fill/eval/snapshot/wait`) | Browser adapter module | Browser P0 tests pass | [ ] |
@@ -29,6 +29,7 @@ Scope: Headless compatibility implementation plan for Ubuntu 24.04.
 
 ## Next Actions
 
-- [ ] Select minimal `tests_v2` gate set for phase-by-phase progress checks
-- [ ] Implement headless service skeleton with `system.ping` and `system.capabilities`
+- [x] Select minimal `tests_v2` gate set for phase-by-phase progress checks
+- [x] Implement headless service skeleton with `system.ping` and `system.capabilities`
 - [ ] Implement v2 error envelope with canonical codes (`invalid_params`, `not_supported`, `timeout`)
+- [ ] Start T03 PTY lifecycle manager and resize rule implementation

@@ -56,3 +56,41 @@ Append-only execution log for headless compatibility planning work.
 - Verified T01 and M01 status changes in `docs/TODO.md`.
 - Verified I05 removal in `docs/ISSUES.md`.
 
+## 2026-03-19 (entry 3)
+
+### Work Completed
+- Completed requested step 1 (contract gate target fixation):
+  - added a fixed contract gate execution set in `docs/PLAN.md`
+  - documented execution policy and per-file CI command references
+- Completed requested step 2 (headless core skeleton):
+  - added new module `daemon/headless`
+  - added executable `cmuxd-headless` with stdio JSON RPC server
+  - implemented skeleton methods for:
+    - `system.*`
+    - `workspace.*`
+    - `pane.*`
+    - `surface.*`
+  - updated TODO statuses to mark T02 complete
+
+### Validation
+- Build check passed:
+  - `cd daemon/headless && go build ./...`
+- RPC smoke passed:
+  - `system.ping`
+  - `workspace.list`
+
+### Impact on Task Matrix Snapshot
+
+| ID | Area | Status |
+|---|---|---|
+| T01 | Contract | [x] |
+| T02 | Core | [x] |
+| T03 | PTY | [ ] |
+| T04 | Notifications | [ ] |
+| T05 | Browser P0 | [ ] |
+| T06 | Remote | [ ] |
+| T07 | Persistence | [ ] |
+| T08 | Security | [ ] |
+| T09 | CI | [ ] |
+| T10 | Release | [ ] |
+
