@@ -130,6 +130,47 @@ Execution reference (CI example):
 | P4 Remote Baseline | T06 | Remote relay/proxy/resize tests are green |
 | P5 Hardening | T07-T10 | Persistence, security, CI, release dry run complete |
 
+## Agent Coding Readiness Thresholds
+
+### R1: Minimum usable (terminal-first agent workflow)
+
+Required tasks:
+1. T03 complete (PTY lifecycle, terminal I/O, resize semantics).
+
+Expected capability:
+1. Agent can run real shell commands through `surface.send_text` and `surface.send_key` on active sessions.
+2. Single-session coding workflow is practically usable.
+
+### R2: Daily operations baseline
+
+Required tasks:
+1. T03 complete
+2. T04 complete
+3. T06 baseline complete
+4. T07 minimum recovery complete
+
+Expected capability:
+1. Parallel sessions with notifications are manageable.
+2. Remote relay/proxy workflows are operational.
+3. Restart recovery is sufficient for routine use.
+
+### R3: Near-full compatibility baseline
+
+Required tasks:
+1. T05 complete
+2. T08 complete
+3. T09 complete
+4. T10 complete
+
+Expected capability:
+1. Browser-assisted agent coding is stable.
+2. Security/storage and CI conformance are production-ready.
+3. Packaging/update path is operational for ongoing use.
+
+### Practical checkpoint
+
+The first point where agent coding becomes genuinely usable is R1, which is reached at T03 completion.
+
 ## Attached Task Matrix (Reference)
 
 | ID | Area | Task | Deliverable | Validation | Status |

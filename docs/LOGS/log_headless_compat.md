@@ -33,6 +33,20 @@ Append-only execution log for headless compatibility planning work.
 | T09 | CI | [ ] |
 | T10 | Release | [ ] |
 
+## 2026-03-19 (entry 4)
+
+### Work Completed
+- Added explicit "Agent Coding Readiness Thresholds" section to `docs/PLAN.md`.
+- Documented three readiness levels:
+  - R1 minimum usable (T03)
+  - R2 daily operations baseline (T03/T04/T06/T07 minimum)
+  - R3 near-full compatibility baseline (T05/T08/T09/T10)
+- Added a practical checkpoint statement clarifying that first usable point is reached at T03 completion.
+
+### Validation
+- Verified readiness section exists under roadmap in `docs/PLAN.md`.
+- Confirmed guidance aligns with current task matrix and milestone progression.
+
 ## 2026-03-19 (entry 2)
 
 ### Work Completed
